@@ -4,45 +4,212 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Floppy Bird: Skybound Flight — ALDTOR</title>
+  <meta name="description" content="Tap to fly through obstacles in Floppy Bird: Skybound Flight. 100% offline-ready arcade flyer for Android with zero ads and zero tracking." />
+  <link rel="icon" type="image/png" href="./assets/app_icon_512x512.png" />
   <style>
+    :root {
+      color-scheme: dark;
+      --bg: #020617;
+      --surface: #0f172a;
+      --border: rgba(255, 255, 255, 0.1);
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --amber: #fbbf24;
+      --sky: #38bdf8;
+      --emerald: #34d399;
+    }
+    * { box-sizing: border-box; }
     body {
       margin: 0;
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: #020617;
-      color: #e2e8f0;
+      background: radial-gradient(circle at top, rgba(2, 132, 199, 0.18), transparent 45%), var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .wrap {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 36px 20px 64px;
+    }
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.5);
+    }
+    .banner {
+      width: 100%;
+      display: block;
+      max-height: 360px;
+      object-fit: cover;
+    }
+    .hero-body {
+      padding: 28px 32px 32px;
       display: flex;
-      min-height: 100vh;
+      flex-wrap: wrap;
       align-items: center;
-      justify-content: center;
-      padding: 24px;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+    .icon {
+      width: 72px;
+      height: 72px;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+    }
+    h1 {
+      margin: 0 0 4px;
+      font-size: clamp(1.5rem, 3vw, 2.1rem);
+      color: #ffffff;
+      line-height: 1.2;
+    }
+    .sub {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    a.btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      text-decoration: none;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    a.btn:hover { transform: translateY(-1px); opacity: 0.95; }
+    .btn-primary {
+      background: linear-gradient(180deg, #fcd34d, #f59e0b);
+      color: #020617;
+    }
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      color: #ffffff;
+    }
+    .grid {
+      margin-top: 28px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
     }
     .card {
-      max-width: 560px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+    }
+    .card h2 {
+      margin: 0 0 6px;
+      font-size: 1.05rem;
+      color: #ffffff;
+    }
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .section-title {
+      margin: 40px 0 16px;
+      font-size: 1.35rem;
+      color: #ffffff;
+    }
+    .shots {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+      gap: 14px;
+    }
+    .shots img {
+      width: 100%;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      display: block;
       background: #0f172a;
-      border: 1px solid rgba(255,255,255,0.1);
-      border-radius: 24px;
-      padding: 32px;
-      text-align: center;
     }
-    h1 { margin: 0 0 12px; color: #fff; font-size: 1.8rem; }
-    p { color: #94a3b8; line-height: 1.6; }
-    a.btn {
-      display: inline-block;
-      margin-top: 16px;
-      padding: 12px 24px;
-      border-radius: 12px;
-      background: #fbbf24;
-      color: #020617;
-      font-weight: 800;
-      text-decoration: none;
+    footer {
+      margin-top: 44px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      color: var(--muted);
+      font-size: 0.88rem;
     }
+    footer a { color: var(--sky); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
   </style>
 </head>
 <body>
-  <main class="card">
-    <h1>Floppy Bird: Skybound Flight</h1>
-    <p>Tap to fly through obstacles in this offline-ready skybound arcade adventure by ALDTOR.</p>
-    <a class="btn" href="./privacy.html">View Privacy Policy</a>
-  </main>
+  <div class="wrap">
+    <header class="hero">
+      <img class="banner" src="./assets/feature_graphic_1024x500.png" alt="Floppy Bird: Skybound Flight Feature Graphic" />
+      <div class="hero-body">
+        <div class="brand">
+          <img class="icon" src="./assets/app_icon_512x512.png" alt="Floppy Bird: Skybound Flight Icon" />
+          <div>
+            <h1>Floppy Bird: Skybound Flight</h1>
+            <p class="sub">100% offline-ready arcade flyer for Android &bull; By ALDTOR</p>
+          </div>
+        </div>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://play.google.com/apps/testing/com.aldtor.floppybird" target="_blank" rel="noopener">Join Closed Test</a>
+          <a class="btn btn-secondary" href="./privacy.html">Privacy Policy</a>
+          <a class="btn btn-secondary" href="https://github.com/Aldtor/Floopy-Bird" target="_blank" rel="noopener">GitHub Repo</a>
+        </div>
+      </div>
+    </header>
+
+    <section class="grid" aria-label="Highlights">
+      <div class="card">
+        <h2>3 Difficulty Modes</h2>
+        <p>Fly at your own pace with Relaxed, Classic, and Hardcore physics tunings.</p>
+      </div>
+      <div class="card">
+        <h2>Bird Skins &amp; Worlds</h2>
+        <p>Unlock 5 vibrant bird skins, Day &amp; Night atmospheres, and classic medals.</p>
+      </div>
+      <div class="card">
+        <h2>Procedural Retro Audio</h2>
+        <p>Crisp synthesized flap, point, and impact audio with zero external downloads.</p>
+      </div>
+      <div class="card">
+        <h2>Zero Ads &amp; Zero Tracking</h2>
+        <p>100% offline gameplay with all high scores and settings saved strictly on-device.</p>
+      </div>
+    </section>
+
+    <h2 class="section-title">Screenshots</h2>
+    <section class="shots" aria-label="Screenshots">
+      <img src="./assets/phone_screenshot_1_gameplay.png" alt="Gameplay" loading="lazy" />
+      <img src="./assets/phone_screenshot_2_themes.png" alt="Themes" loading="lazy" />
+      <img src="./assets/phone_screenshot_3_closet.png" alt="Bird Closet" loading="lazy" />
+      <img src="./assets/phone_screenshot_4_gameover.png" alt="Game Over" loading="lazy" />
+      <img src="./assets/phone_screenshot_5_tutorial.png" alt="Tutorial" loading="lazy" />
+    </section>
+
+    <footer>
+      <span>&copy; 2026 ALDTOR &bull; <code>com.aldtor.floppybird</code></span>
+      <span>
+        <a href="./privacy.html">Privacy Policy</a> &bull;
+        <a href="mailto:aldtor.in@gmail.com">aldtor.in@gmail.com</a>
+      </span>
+    </footer>
+  </div>
 </body>
 </html>
