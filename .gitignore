@@ -1,0 +1,17 @@
+# Dependencies & local caches
+floppy-bird-code/node_modules/
+.next/
+
+# Android build outputs & local environment
+floppy-bird-code/android/.gradle/
+floppy-bird-code/android/.tmp/
+floppy-bird-code/android/app/build/
+floppy-bird-code/android/build/
+floppy-bird-code/android/local.properties
+
+# Release signing secrets & compiled binaries
+floppy-bird-code/android/keystore.properties
+*.jks
+*.keystore
+*.aab
+*.apk

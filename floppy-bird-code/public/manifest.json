@@ -1,0 +1,46 @@
+{
+  "id": "com.floppybird.game",
+  "name": "Flappy Bird — Skybound Adventure",
+  "short_name": "Flappy Bird",
+  "description": "Tap to flap your wings, dodge tricky pipes, collect shiny golden coins, and unlock colorful bird skins! The ultimate offline-ready arcade flyer for Android.",
+  "start_url": "/?source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["fullscreen", "standalone", "minimal-ui"],
+  "orientation": "portrait",
+  "background_color": "#02b5fe",
+  "theme_color": "#02b5fe",
+  "lang": "en",
+  "categories": ["games", "arcade", "action"],
+  "prefer_related_applications": false,
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Quick Play",
+      "short_name": "Play",
+      "description": "Jump straight into the action",
+      "url": "/?play=1",
+      "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Privacy Policy",
+      "short_name": "Privacy",
+      "description": "View privacy policy and permissions",
+      "url": "/privacy",
+      "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}
